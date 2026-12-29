@@ -1,0 +1,41 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><title>Mise wireframe</title>
+<style>
+body{font:15px system-ui,sans-serif;color:#222;background:#fff;margin:24px;width:1232px}
+h1{font-size:20px;margin:0 0 4px}h2{font-size:16px;margin:0 0 10px}p{margin:4px 0;color:#555}
+.f{border:2px solid #777;border-radius:9px 12px 8px 13px;margin:14px 0 26px}
+.bar{display:flex;gap:14px;align-items:center;border-bottom:1px solid #999;padding:10px 14px}.sp{flex:1}
+button{font:inherit;border:1.5px solid #555;background:#fff;border-radius:7px 9px 6px 10px;padding:6px 12px}
+.g{display:grid;grid-template-columns:270px 1fr 270px}.c{padding:14px}.c+.c{border-left:1px solid #999}
+label{display:block;margin:0 0 13px}input{width:100%;accent-color:#666}
+svg{display:block;width:100%}.fig *{fill:#fff;stroke:#444;stroke-width:2;stroke-linejoin:round}.fig .d{fill:#777}
+.r{display:flex;justify-content:space-between;border-bottom:1px dashed #bbb;padding:5px 0}
+</style>
+<h1>Mise: first build wireframe</h1><p>Drag the style sliders: all three characters change, and each keeps its own differences.</p>
+<!-- Style comes first (left). It is the front door, not a settings tab. -->
+<div class="f"><div class="bar"><b>Style: Soft Village</b><button>Open</button><button>Save style</button><span class="sp"></span><button>Crowd: 50</button><button><b>Export to Unity</b></button></div>
+<div class="g"><div class="c"><h2>Style (everyone)</h2>
+<label>Leg length<input id="leg" type="range" min="70" max="130" value="105"></label>
+<label>Head size<input id="head" type="range" min="16" max="30" value="21"></label>
+<label>Eye size<input id="eye" type="range" min="2" max="6" value="4"></label>
+<label>Hair chunkiness<input id="hair" type="range" min="3" max="9" value="5"></label>
+<!-- Slider ends are capped where clothes still fit. -->
+<p>Sliders stop where clothes would stop fitting.</p></div>
+<div class="c"><h2>Cast</h2><svg viewBox="0 0 640 340" id="s"></svg></div>
+<div class="c"><h2>Selected: Baker</h2><p>Differences from the style</p>
+<div class="r"><span>Height</span><span>a bit shorter</span></div><div class="r"><span>Head size</span><span>same as style</span></div><div class="r"><span>Hair</span><span>bob</span></div><div class="r"><span>Top</span><span>shirt</span></div>
+<h2 style="margin-top:18px">Budget</h2>
+<div class="r"><span>Triangles</span><span>-- / 10,000</span></div><div class="r"><span>Materials</span><span>-- / 2</span></div><div class="r"><span>Bones</span><span>-- / set by test</span></div>
+<!-- Error state: export disabled, names the part to change. -->
+<p>Over budget? Export is blocked, and the part to change is named.</p></div></div></div>
+<h2>After pressing Crowd</h2>
+<div class="f"><div class="bar"><button>Back to cast</button><span class="sp"></span><span>Browser speed: -- fps (a guide only; the real test is in Unity)</span></div><div class="c"><svg viewBox="0 0 1200 210" id="w"></svg></div></div>
+<script>
+const v=k=>+document.getElementById(k).value;
+function fig(x,base,k,o){const L=(v('leg')+o.l)*k,h=(v('head')+o.h)*k,e=v('eye')*k,n=v('hair')+0,T=78*k,hip=base-L,sh=hip-T,cy=sh-h-6*k;let z='';
+for(let i=0;i<=n;i++){const a=Math.PI+Math.PI*i/n,r=h*(i%2?1.42:1.12);z+=`${x+Math.cos(a)*r},${cy+Math.sin(a)*r} `}
+return `<g class="fig"><path d="M${x-13*k} ${hip}L${x-15*k} ${base}h${9*k}L${x} ${hip}L${x+6*k} ${base}h${9*k}L${x+13*k} ${hip}z"/><path d="M${x-22*k} ${sh}L${x-36*k} ${hip+4*k}M${x+22*k} ${sh}L${x+36*k} ${hip+4*k}"/><path d="M${x-22*k} ${sh}H${x+22*k}L${x+(o.s?24:14)*k} ${hip+(o.s?26:0)*k}H${x-(o.s?24:14)*k}z"/>${o.b?`<rect x="${x-h*1.15}" y="${cy-h*.2}" width="${h*2.3}" height="${h*1.5}" rx="${6*k}"/>`:''}<ellipse cx="${x}" cy="${cy}" rx="${h*.9}" ry="${h}"/><polygon points="${z}"/><ellipse class="d" cx="${x-h*.38}" cy="${cy+h*.3}" rx="${e*.7}" ry="${e}"/><ellipse class="d" cx="${x+h*.38}" cy="${cy+h*.3}" rx="${e*.7}" ry="${e}"/></g>`}
+const O=[{l:-14,h:0,b:1,s:1,n:'Baker'},{l:8,h:-1,n:'Guard'},{l:-2,h:2,s:1,n:'Student'}];
+function draw(){s.innerHTML=O.map((o,i)=>fig(120+i*200,300,1,o)+`<text x="${120+i*200}" y="326" text-anchor="middle" font-size="15">${o.n}</text>`).join('');
+let c='';for(let i=0;i<50;i++){const r=i/25|0;c+=fig(30+(i%25)*47+r*14,105+r*98,.36,{l:(i*37%30)-15,h:(i*13%5)-2,b:i%3==0,s:i%2})}w.innerHTML=c}
+document.querySelectorAll('input').forEach(i=>i.oninput=draw);draw();
+</script></html>
