@@ -17,8 +17,8 @@ Mise is a free, open source, browser-based studio for making anime-style 3D char
 
 ## Principles
 1. **One great character first.** Work is in scope if it makes a single character better to create, look at or import. Crowds and mass production come much later.
-2. **Light by design.** Every character has hard limits, shown while editing. Export is blocked over a limit, and the message names the limit and the part responsible.
-3. **Detail goes where people look.** The face and hair get the largest share. Drawn textures and toon shading do the work that extra geometry would.
+2. **Light by design.** Triangles are spent generously on looks. Weight is saved on materials, bones, textures and file size, which add cost without always adding quality. Every character has hard limits, shown while editing. Export is blocked over a limit, and the message names the limit and the part responsible.
+3. **Detail goes where people look.** The face and hair get smooth curves and real shape. Drawn textures and toon shading carry the anime look.
 4. **Your own style.** The user sets up a base style, then makes characters with it.
 5. **No Blender for users.** Blender is only used to make the parts that ship with Mise.
 6. **Unity first, no VRM.** Export is standard glTF plus a small Unity package. Other engines come later.
@@ -31,14 +31,14 @@ Mise is a free, open source, browser-based studio for making anime-style 3D char
 **Much later:** crowd view, batch creation, crowd performance tests, simplified distance versions (LODs), restyling many characters at once.
 
 ## Starting limits for one character
-These are starting values, to be adjusted once the first full character exists.
+The triangle range was set by the author and matches a main character in a big single-player action RPG. The other values are starting points, to be adjusted once the first full character exists.
 
 | Limit | Value |
 |---|---|
-| Triangles, total | 10,000 |
-| of which head, face and eyes | 2,500 |
-| of which hair | 2,500 |
-| of which body and outfit | 5,000 |
+| Triangles, total | 150,000 at most, usually 80,000 or more |
+| of which head, face and eyes | about 30,000 |
+| of which hair | about 40,000 |
+| of which body and outfit | about 80,000 |
 | Materials | 2 |
 | Bones | 60 |
 | Bones affecting one point | 4 |
@@ -49,7 +49,7 @@ Body surface hidden under clothes is removed on export. Outlines are drawn by th
 
 ## Base body
 - **Body and skeleton:** ["Base Rigged Stylized Humanoid Character (YW)" by Girush](https://opengameart.org/content/base-rigged-stylized-humanoid-character-yw). CC0, confirmed in the readme inside the download.
-- **Checked on 2026-12-29:** about 7,000 triangles including its own head and hair, 65 bones, up to 5 bones affecting one point, separate eye meshes with their own bones, slim proportions.
+- **Checked on 2026-12-29:** about 7,000 triangles including its own head and hair, 65 bones, up to 5 bones affecting one point, separate eye meshes with their own bones, slim proportions. The mesh is coarse for the new triangle range, so it needs refining.
 - **Changes needed:** cover the nude areas with plain built-in underwear before any of it enters this repo, remove unneeded bones, and limit each point to 4 bones.
 - **Head:** the original is semi-realistic, so it is replaced with a new anime head.
 
@@ -89,7 +89,7 @@ By 2027-01-31 (proposed date):
 1. The author looks at a close-up of the character and says they would put it in their game.
 2. The character is made in the browser, exported, and walking in the author's Unity project in under two minutes, without Blender.
 3. It stays inside every limit above.
-4. Next to one VRoid export, it has fewer triangles, materials and bones, and a smaller file. Both sets of numbers are published in this repo.
+4. Next to one VRoid export, it has fewer materials and bones, a smaller file, and a lower frame time in the same Unity scene. Triangle counts are reported too, but Mise may have more. Both sets of numbers are published in this repo.
 5. After an edit and re-import, a test script and a prop in its hand still work.
 
 ## Next Steps
