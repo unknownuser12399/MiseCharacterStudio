@@ -24,11 +24,11 @@ Mise is a free, open source, browser-based studio for making anime-style 3D char
 6. **Unity first, no VRM.** Export is standard glTF plus a small Unity package. Other engines come later.
 
 ## Scope
-**In:** one base body and skeleton; one new anime head; style controls; face, eye and hair controls; a small set of hairstyles; one outfit; colours; a blink; save and load; export; Unity import.
+**In:** one base body and skeleton; one new anime head; style controls; face, eye and hair controls; a small set of hairstyles; one outfit; colours; a blink; save and load; export with optional LODs; one skeleton that works with Unity Humanoid and Mixamo; Unity import.
 
 **Later:** male and female shapes if the first body cannot cover both, more outfits, sharing styles, AI-assisted clothing.
 
-**Much later:** crowd view, batch creation, crowd performance tests, simplified distance versions (LODs), restyling many characters at once.
+**Much later:** crowd view, batch creation, crowd performance tests, restyling many characters at once.
 
 ## Starting limits for one character
 The triangle range was set by the author and matches a main character in a big single-player action RPG. The other values are starting points, to be adjusted once the first full character exists.
@@ -46,6 +46,19 @@ The triangle range was set by the author and matches a main character in a big s
 | Textures | one 1024 x 1024 atlas |
 
 Body surface hidden under clothes is removed on export. Outlines are drawn by the shader and are not counted here, but their cost is noted when testing in Unity.
+
+## LODs (simpler versions for distance)
+- Export offers LODs as an option. Starting levels, as a share of the full character: LOD0 100%, LOD1 50%, LOD2 20%, LOD3 5%. The user can change the levels.
+- Parts that Mise generates, such as the head and hair, are rebuilt at lower detail. Other parts, such as the body and outfit, go through a mesh simplifier that keeps bone weights.
+- All levels share one skeleton and one set of materials. Lower levels may drop the blink and small hair strands.
+- The Unity package sets up the LOD Group.
+
+## Rigs
+Two targets: **Unity Humanoid** and the **Mixamo human rig**.
+- Mise uses one skeleton that follows Mixamo's bone names and hierarchy, in a T-pose. Unity Humanoid can then be mapped onto the same bones, so users do not have to pick a rig.
+- The base body's bones are renamed and rearranged to match. Any extra bones (eyes, arm twist) are added as children, so they do not break either target.
+- To be tested early: a Mixamo animation plays through Unity Humanoid, and the same animation plays directly on the Mise skeleton without retargeting. Direct playback may need Mixamo's body proportions, so custom proportions could cause foot sliding there.
+- Mixamo works with FBX files, while Mise exports glTF. Whether Mise also needs FBX export is an open question.
 
 ## Base body
 - **Body and skeleton:** ["Base Rigged Stylized Humanoid Character (YW)" by Girush](https://opengameart.org/content/base-rigged-stylized-humanoid-character-yw). CC0, confirmed in the readme inside the download.
@@ -82,7 +95,8 @@ Keeping style and character apart costs little now. It lets the second character
 ## Open Questions
 1. Which Unity version and render pipeline does the game use? Needed before the Unity step.
 2. Final name. "Mise Character Studio" is close to the existing CharacterStudio.
-3. The repo description mentions Unity and Godot, while this plan covers Unity first.
+3. Is FBX export needed, for example to upload a Mise character to Mixamo? Settled by the rig test.
+4. The repo description mentions Unity and Godot, while this plan covers Unity first.
 
 ## Success Criteria
 By 2027-01-31 (proposed date):
@@ -90,12 +104,14 @@ By 2027-01-31 (proposed date):
 2. The character is made in the browser, exported, and walking in the author's Unity project in under two minutes, without Blender.
 3. It stays inside every limit above.
 4. Next to one VRoid export, it has fewer materials and bones, a smaller file, and a lower frame time in the same Unity scene. Triangle counts are reported too, but Mise may have more. Both sets of numbers are published in this repo.
-5. After an edit and re-import, a test script and a prop in its hand still work.
+5. A Mixamo animation plays correctly on it, both through Unity Humanoid and directly on its own skeleton.
+6. It exports with LODs, and Unity switches between them without visible breaks in the mesh or animation.
+7. After an edit and re-import, a test script and a prop in its hand still work.
 
 ## Next Steps
 1. **Anime head.** Build it, render it, and get the author's approval.
-2. **Clean the body.** Underwear, bones and weights, then join the new head to it.
+2. **Clean the body.** Underwear, weights and the Mixamo-style skeleton, then join the new head to it. Test one Mixamo animation in Unity straight away, before anything else depends on the skeleton.
 3. **Browser studio.** Show the character with face, eye, style and colour controls. Save and load.
 4. **Hair and outfit.** A few simple hairstyles and one outfit that fit across the slider ranges.
-5. **Unity.** Export, import, walk, edit and re-import.
+5. **Unity.** Export with LODs, import, walk, edit and re-import.
 6. **Measure.** Compare with one VRoid export and adjust the limits.
