@@ -60,31 +60,25 @@ Two targets: **Unity Humanoid** and the **Mixamo human rig**.
 - To be tested early: a Mixamo animation plays through Unity Humanoid, and the same animation plays directly on the Mise skeleton without retargeting. Direct playback may need Mixamo's body proportions, so custom proportions could cause foot sliding there.
 - Mixamo works with FBX files, while Mise exports glTF. Whether Mise also needs FBX export is an open question.
 
-## Base body
-- **Body and skeleton:** ["Base Rigged Stylized Humanoid Character (YW)" by Girush](https://opengameart.org/content/base-rigged-stylized-humanoid-character-yw). CC0, confirmed in the readme inside the download.
-- **Checked on 2026-12-29:** about 7,000 triangles including its own head and hair, 65 bones, up to 5 bones affecting one point, separate eye meshes with their own bones, slim proportions. The mesh is coarse for the new triangle range, so it needs refining.
-- **Changes needed:** cover the nude areas with plain built-in underwear before any of it enters this repo, remove unneeded bones, and limit each point to 4 bones.
-- **Head:** the original is semi-realistic, so it is replaced with a new anime head.
-
-## The anime head
-- Look: large eyes, a small nose and mouth, a soft jaw, and flat drawn-on detail. Genshin/Endfield is a reference for proportions only. No assets are taken from those games.
-- Built in Blender through scripts, released as CC0.
-- Designed for its controls from the start: eye size, height, width, spacing and tilt; jaw width; chin length; face width; cheek fullness; nose and mouth position.
-- The mesh keeps the same points in the same order for every control, so sliders, hair and the blink keep working together.
-- The author approves renders of the head before anything depends on it.
+## Base body and anime head (updated 2027-01-02)
+- **Engine & base geometry:** Adapted from [Anime Character AI Guide](https://github.com/toyxyz/Anime-Character-AI-Guide) by toyxyz (vendored under `vendor/face-lab/`).
+  - **Licensing:** Software and engine code are **MIT**; base meshes, presets, and fitting priors (`prior.json`, `template.json`, `binding.json`) are **CC BY 4.0** (crediting `toyxyz`). See [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md).
+  - **Head & face:** Pure-JS parametric B-spline anime head (Face Lab) supporting eye width/height/spacing/slant, iris size, lashes, brow height/tilt, jaw/cheek/chin shaping, nose/mouth placement, blink, expressions, pointed ears, and full custom skin/iris/liner/lip tinting.
+  - **Body & proportions:** Stitched full-body parametric mesh (Wrap) with live proportion sliders (height in cm, head scale, frame, torso, shoulders, bust, waist, pelvis, glutes, limbs) and built-in modest basewear covering bare areas by default.
+  - **Skeleton remapping:** Face Lab's 125-joint rig is collapsed into a canonical **51-bone Mixamo / Unity Humanoid** hierarchy (`mixamorig:*`), keeping ≤ 60 bones and ≤ 4 normalized weights per vertex.
+- **Hair & outfits:** Procedural sculpted anime hairstyles (9 styles including layered bob with hairpins, hime long, bob, ponytail, twin tails, shonen layered, wolf cut, pixie) anchored to the fitted scalp landmarks, plus modular conforming outfits (tailored blazer with ID badge, sailor blouse, hoodie, crewneck tee, RPG tunic, pleated skirt, pants, shorts, loafers, sneakers, knee boots) that inherit body skin weights and support hidden-skin culling.
 
 ## Files
-- `style.json`: the base style. Proportions, face and eye defaults, hair chunkiness, shading colours and outline width.
-- `character.json`: one character. The style it uses, its differences from that style, and its chosen parts and colours.
-- Both hold a format version and a permanent ID. Differences are stored as signed amounts added to the style's value, and are limited to the safe range only when the model is built.
-- `<character-id>.glb`: the exported model. It can always be rebuilt, and is never edited by hand.
+- `style.json`: the base style (`mise-style/v1`). Proportions, face and eye defaults, hair chunkiness, shading colours and outline width.
+- `character.json`: one character (`mise-character/v1`). The style it uses, its signed deltas from that style, and its chosen hair, outfit, pose, and colours.
+- Both hold a format version and a permanent ID. Differences are stored as signed amounts added to the style's value, and are clamped to the safe range when the model is built.
+- `<character-id>-lod<n>.glb`: the exported 2-material rigged glTF 2.0 binary (`Mise_Character` + `Mise_Iris` 256×256 baked PNG texture) with 51 Mixamo/Unity Humanoid bones.
 
 Keeping style and character apart costs little now. It lets the second character reuse the first one's style.
 
 ## Browser side
-- TypeScript and Three.js. The code that builds a model is a plain library with no UI, so it can be tested alone.
-- The page shows one large character. Style controls, character controls and the live limits sit around it.
-- Evaluate the MIT-licensed merge and atlas code in [CharacterStudio](https://github.com/M3-org/CharacterStudio) before writing our own.
+- TypeScript, Vite, and Three.js. The core character assembly library (`src/core/`) has zero UI or DOM dependencies and is tested directly under Vitest.
+- The studio UI (`src/studio/`) adapts across desktop and iPad touch layouts with live camera presets, pose previews, skeleton/wireframe overlays, LOD0/LOD1/LOD2 switching, and a real-time hard-limit budget meter.
 
 ## Unity side
 - A small package turns the export into a ready prefab with a humanoid rig and toon material.
