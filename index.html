@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Mise Character Studio — Anime 3D Character Creator for Unity &amp; Godot</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d1b18'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='18' fill='%23fbfaf7'%3EM%3C/text%3E%3C/svg%3E"
+    />
+    <meta
+      name="description"
+      content="Browser-based 3D anime character studio with parametric face and body customization, modular hairstyles and outfits, live game budgets, and Unity/Mixamo GLB export."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="app" class="studio-shell">
+      <header class="studio-header">
+        <div class="brand-block">
+          <div class="brand-mark" aria-hidden="true">M</div>
+          <div>
+            <h1 class="brand-title">Mise Character Studio</h1>
+            <p class="brand-sub" id="active-character-label">Aoi · Classic Action RPG</p>
+          </div>
+        </div>
+
+        <div class="header-metrics" id="header-metrics" aria-label="Live character budget">
+          <span class="metric-chip" id="metric-tris">-- tris</span>
+          <span class="metric-chip" id="metric-bones">51 bones</span>
+          <span class="metric-chip" id="metric-mats">2 mats</span>
+          <span class="metric-chip metric-ok" id="metric-status">Within limits</span>
+        </div>
+
+        <div class="header-actions">
+          <div class="lod-group" role="group" aria-label="Preview LOD level">
+            <button type="button" class="lod-btn active" data-lod="0" id="lod-btn-0">LOD0</button>
+            <button type="button" class="lod-btn" data-lod="1" id="lod-btn-1">LOD1</button>
+            <button type="button" class="lod-btn" data-lod="2" id="lod-btn-2">LOD2</button>
+          </div>
+          <button type="button" class="btn-primary" id="btn-export-glb">Export .GLB</button>
+        </div>
+      </header>
+
+      <main class="studio-main">
+        <section class="viewport-pane" aria-label="3D Character Viewport">
+          <div id="viewport-canvas-host" class="viewport-host"></div>
+
+          <div class="viewport-top-overlay">
+            <div class="view-pill-group" role="group" aria-label="Camera angles">
+              <button type="button" class="pill-btn active" data-cam="full" id="cam-full">Full</button>
+              <button type="button" class="pill-btn" data-cam="face" id="cam-face">Face</button>
+              <button type="button" class="pill-btn" data-cam="bust" id="cam-bust">Bust</button>
+              <button type="button" class="pill-btn" data-cam="side" id="cam-side">Side</button>
+              <button type="button" class="pill-btn" data-cam="back" id="cam-back">Back</button>
+            </div>
+
+            <div class="view-pill-group" role="group" aria-label="Viewport toggles">
+              <button type="button" class="pill-btn" id="toggle-turntable">Turntable</button>
+              <button type="button" class="pill-btn" id="toggle-wireframe">Wire</button>
+              <button type="button" class="pill-btn" id="toggle-skeleton">Rig</button>
+              <button type="button" class="pill-btn" id="toggle-lighting">Warm</button>
+            </div>
+          </div>
+
+          <div class="viewport-bottom-overlay">
+            <div class="pose-strip" role="group" aria-label="Pose presets">
+              <button type="button" class="pose-btn active" data-pose="Relaxed">Relaxed</button>
+              <button type="button" class="pose-btn" data-pose="A">A-Pose</button>
+              <button type="button" class="pose-btn" data-pose="T">T-Pose</button>
+              <button type="button" class="pose-btn" data-pose="Hero">Hero</button>
+              <button type="button" class="pose-btn" data-pose="Wide">Wide</button>
+            </div>
+            <div class="build-toast" id="build-status">Ready</div>
+          </div>
+        </section>
+
+        <aside class="inspector-pane" aria-label="Character Customization Controls">
+          <nav class="inspector-tabs" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="presets" role="tab" aria-selected="true" id="tab-presets">Presets</button>
+            <button type="button" class="tab-btn" data-tab="face" role="tab" aria-selected="false" id="tab-face">Face</button>
+            <button type="button" class="tab-btn" data-tab="body" role="tab" aria-selected="false" id="tab-body">Body</button>
+            <button type="button" class="tab-btn" data-tab="hair" role="tab" aria-selected="false" id="tab-hair">Hair</button>
+            <button type="button" class="tab-btn" data-tab="outfit" role="tab" aria-selected="false" id="tab-outfit">Outfit</button>
+            <button type="button" class="tab-btn" data-tab="export" role="tab" aria-selected="false" id="tab-export">Export</button>
+          </nav>
+
+          <div class="inspector-scroll" id="inspector-body"></div>
+
+          <footer class="inspector-footer">
+            <span class="attribution-note">
+              Face Lab &amp; Wrap engine adapted from
+              <a href="https://github.com/toyxyz/Anime-Character-AI-Guide" target="_blank" rel="noreferrer">toyxyz</a>
+              (MIT / CC BY 4.0)
+            </span>
+          </footer>
+        </aside>
+      </main>
+    </div>
+
+    <script type="module" src="/src/studio/main.ts"></script>
+  </body>
+</html>
